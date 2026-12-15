@@ -28,8 +28,19 @@ server.setRequestHandler(ListToolsRequestSchema, async () => {
           },
           required: ["email"]
         }
+      },
+      {
+        name: "update_customer_status",
+        description: "Updates a customer's status using their email address.",
+        inputSchema: {
+          type: "object",
+          properties: {
+            email: { type: "string", description: "The client's email address (ex: dev@entreprise.com)" },
+            new_status: { type: "string", description: "The new status to assign to the customer (ex: VIP, active, inactive)" }
+          },
+          required: ["email", "new_status"]
+        }
       }
-      // TODO (Task 3): Add the definition of 'update_customer_status' here
     ]
   };
 });
@@ -52,7 +63,24 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
     };
   }
 
-// TODO (Task 3): Add the execution logic for 'update_customer_status' here
+  if (request.params.name === "update_customer_status") {
+    const { email, new_status } = request.params.arguments;
+    const data = DATABASE[email];
+
+    if (!data) {
+      return {
+        content: [{ type: "text", text: `Error: No customer found for the email ${email}` }],
+        isError: true,
+      };
+    }
+
+    const old_status = data.status;
+    data.status = new_status;
+
+    return {
+      content: [{ type: "text", text: `Success: Status for ${email} updated from "${old_status}" to "${new_status}".` }]
+    };
+  }
 
   throw new Error("Unknown tool");
 });
