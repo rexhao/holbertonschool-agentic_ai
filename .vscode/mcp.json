@@ -1,0 +1,12 @@
+{
+  "servers": {
+    "crm-server": {
+      "type": "stdio",
+      "command": "/usr/bin/env",
+      "args": [
+        "node",
+        "/Users/rexng/Documents/Github/holbertonschool-agentic_ai/agentic-ai/04_mcp/mcp_server.js"
+      ]
+    }
+  }
+}
