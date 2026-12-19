@@ -1,0 +1,16 @@
+{
+  "name": "sentinel-mcp",
+  "version": "1.0.0",
+  "description": "Sentinel MCP server: fetches GitHub issues for bug-tracking dashboards.",
+  "type": "module",
+  "main": "mcp_server.js",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env mcp_server.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2"
+  }
+}

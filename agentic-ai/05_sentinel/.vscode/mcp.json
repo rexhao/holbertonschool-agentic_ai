@@ -1,0 +1,10 @@
+{
+  "servers": {
+    "sentinel-github": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["${workspaceFolder}/mcp_server.js"],
+      "envFile": "${workspaceFolder}/.env"
+    }
+  }
+}
