@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sentinel · Bug Tracking Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="page-header">
+    <div>
+      <p class="eyebrow">Sentinel</p>
+      <h1>Bug Tracking Dashboard</h1>
+      <p class="subtitle">
+        5 most recent issues of
+        <a id="repo-link" href="https://github.com/microsoft/vscode" target="_blank" rel="noopener noreferrer">microsoft/vscode</a>
+        <span aria-hidden="true">·</span>
+        <span id="last-updated">Not loaded yet</span>
+      </p>
+    </div>
+
+    <form id="repo-form" class="repo-form" aria-label="Choose a repository">
+      <label for="owner-input">Owner</label>
+      <input id="owner-input" name="owner" value="microsoft" required pattern="[A-Za-z0-9._-]+" autocomplete="off">
+      <span aria-hidden="true">/</span>
+      <label for="repo-input">Repository</label>
+      <input id="repo-input" name="repo" value="vscode" required pattern="[A-Za-z0-9._-]+" autocomplete="off">
+      <button id="refresh-button" type="submit">Refresh</button>
+    </form>
+  </header>
+
+  <main>
+    <section id="status" class="status" role="status" aria-live="polite" hidden></section>
+
+    <section class="stats" aria-label="Key figures">
+      <article class="stat-tile">
+        <h2 class="stat-label">Issues</h2>
+        <p class="stat-value" id="stat-total">–</p>
+      </article>
+      <article class="stat-tile">
+        <h2 class="stat-label"><span class="state-icon state-open" aria-hidden="true"></span>Open</h2>
+        <p class="stat-value" id="stat-open">–</p>
+      </article>
+      <article class="stat-tile">
+        <h2 class="stat-label"><span class="state-icon state-closed" aria-hidden="true"></span>Closed</h2>
+        <p class="stat-value" id="stat-closed">–</p>
+      </article>
+      <article class="stat-tile">
+        <h2 class="stat-label">Unassigned</h2>
+        <p class="stat-value" id="stat-unassigned">–</p>
+      </article>
+      <article class="stat-tile">
+        <h2 class="stat-label">Unlabeled</h2>
+        <p class="stat-value" id="stat-unlabeled">–</p>
+      </article>
+    </section>
+
+    <section class="panel" aria-labelledby="split-title">
+      <h2 id="split-title">Open vs closed</h2>
+      <div id="state-bar" class="state-bar" role="img" aria-label="No data yet"></div>
+      <ul id="state-legend" class="legend"></ul>
+    </section>
+
+    <div class="breakdowns">
+      <section class="panel" aria-labelledby="labels-title">
+        <h2 id="labels-title">Labels</h2>
+        <ul id="labels-list" class="breakdown-list"></ul>
+      </section>
+      <section class="panel" aria-labelledby="assignees-title">
+        <h2 id="assignees-title">Assignees</h2>
+        <ul id="assignees-list" class="breakdown-list"></ul>
+      </section>
+    </div>
+
+    <section class="panel" aria-labelledby="issues-title">
+      <h2 id="issues-title">Latest issues</h2>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">#</th>
+              <th scope="col">Title</th>
+              <th scope="col">State</th>
+              <th scope="col">Labels</th>
+              <th scope="col">Assignees</th>
+              <th scope="col">Author</th>
+              <th scope="col" class="numeric">Comments</th>
+              <th scope="col">Created</th>
+            </tr>
+          </thead>
+          <tbody id="issues-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="page-footer">
+    <p>Data: GitHub REST API (public, unauthenticated: 60 requests per hour). Pull requests excluded.</p>
+  </footer>
+</body>
+</html>
