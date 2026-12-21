@@ -1,4 +1,3 @@
-.git
-.github
-specifications.md
-tasks.json
+*
+!package.json
+!index.js

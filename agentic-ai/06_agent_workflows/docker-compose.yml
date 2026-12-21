@@ -3,5 +3,19 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
+    init: true
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 128m
+    cpus: "0.5"
+    pids_limit: 64
+    environment:
+      TASKS_FILE_PATH: /data/tasks.json
+      HEARTBEAT_FILE_PATH: /run/heartbeat
+    tmpfs:
+      - /run:rw,noexec,nosuid,nodev,size=1m,uid=1000,gid=1000
     volumes:
-      - ./tasks.json:/app/tasks.json:ro
+      - ./:/data:ro
