@@ -1,0 +1,7 @@
+services:
+  task-watcher:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    volumes:
+      - ./tasks.json:/app/tasks.json:ro
