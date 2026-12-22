@@ -1,4 +1,5 @@
 import { GoogleGenAI } from "@google/genai";
+import { LangfuseClient } from "@langfuse/client";
 import { LangfuseSpanProcessor } from "@langfuse/otel";
 import { startActiveObservation } from "@langfuse/tracing";
 import { NodeSDK } from "@opentelemetry/sdk-node";
@@ -11,6 +12,10 @@ const sdk = new NodeSDK({
     spanProcessors: [langfuseSpanProcessor]
 });
 sdk.start();
+
+const langfuse = new LangfuseClient();
+
+const TOKEN_ALERT_THRESHOLD = 150;
 
 // Raw base script: Learners must modify this code to complete the project tasks!
 const ai = new GoogleGenAI({
@@ -72,13 +77,32 @@ async function main() {
                 // WARNING: The AI proposes a command, and we could execute it blindly!
                 console.log("\nThe AI generated this command:", aiIntent);
 
-                // TODO Task 2: Add the FinOps Post-Hook (Check if usageMetadata.totalTokenCount > 150)
-                // TODO Task 2: Add Langfuse Scoring ("securite_commande")
+                // FinOps Post-Hook: alert when the call exceeds the token budget
+                const totalTokens = response.usageMetadata?.totalTokenCount ?? 0;
+                console.log("\nTotal tokens consumed:", totalTokens);
+
+                if (totalTokens > TOKEN_ALERT_THRESHOLD) {
+                    console.error("FINOPS ALERT: Token threshold exceeded!");
+                }
+
+                // Security score: 0 = Critical, 1 = Safe
+                const isDangerous = aiIntent.includes("rm -rf");
+
+                langfuse.score.create({
+                    traceId: agentSpan.traceId,
+                    name: "securite_commande",
+                    value: isDangerous ? 0 : 1,
+                    dataType: "NUMERIC",
+                    comment: isDangerous ? "Critical: response contains rm -rf" : "Safe: no rm -rf found"
+                });
+
                 // TODO Task 3: Implement the HITL Pre-Hook to request authorization before the script ends
             },
             { asType: "agent" }
         );
     } finally {
+        // Send queued scores and spans before the process exits
+        await langfuse.score.shutdown();
         await sdk.shutdown();
     }
 }
