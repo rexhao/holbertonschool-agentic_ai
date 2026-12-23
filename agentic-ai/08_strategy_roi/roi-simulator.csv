@@ -1,0 +1,4 @@
+Task, Dev Hourly Rate (€), Manual Hours, Agent Token Cost (€), Human+Agent Hours, Classic Total (€), Agentic Total (€), Savings (€)
+Authentication Module, 50, 32, 2.50, 4, ?, ?, ?
+BDD Migration Script, 50, 16, 12.00, 3, ?, ?, ?
+Legacy Code Refactoring, 60, 40, 25.00, 10, ?, ?, ?
